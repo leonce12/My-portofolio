@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://leonce12.github.io/My-portofolio/sitemap.xml
