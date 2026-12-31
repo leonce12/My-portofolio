@@ -73,5 +73,39 @@
       .then(function () { send.disabled = false; });
   });
 
+  // Reveal sections as they scroll into view
+  var els = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    document.documentElement.classList.add('js');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.08 });
+    els.forEach(function (el) { io.observe(el); });
+  }
+
+  // Scroll progress bar
+  var bar = document.getElementById('progress');
+  window.addEventListener('scroll', function () {
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.transform = 'scaleX(' + (max > 0 ? window.scrollY / max : 0) + ')';
+  }, { passive: true });
+
+  // WhatsApp number chooser
+  var waBtn = document.getElementById('wa-btn');
+  var waMenu = document.getElementById('wa-menu');
+  function setWa(open) { waMenu.hidden = !open; waBtn.setAttribute('aria-expanded', String(open)); }
+  waBtn.addEventListener('click', function () { setWa(waMenu.hidden); });
+  document.addEventListener('click', function (e) { if (!e.target.closest('.wa-float') || e.target.closest('.wa-menu a')) setWa(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !waMenu.hidden) { setWa(false); waBtn.focus(); } });
+
+  var motion = document.getElementById('motion');
+  motion.addEventListener('click', function () {
+    var still = document.documentElement.classList.toggle('still');
+    motion.setAttribute('aria-pressed', String(still));
+    motion.textContent = still ? 'Play motion' : 'Pause motion';
+  });
+
   document.getElementById('year').textContent = new Date().getFullYear();
 })();
