@@ -8,7 +8,7 @@
 <meta name="author" content="Shyaka Leonce">
 <meta name="theme-color" content="#BFE6FA">
 <link rel="canonical" href="https://leonce12.github.io/My-portofolio/">
-<link rel="icon" href="assets/img/favicon.svg?v=3" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon.svg?v=4" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 
 <meta property="og:type" content="website">
@@ -42,8 +42,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=3">
-<script>document.documentElement.classList.remove('no-js');</script>
+<link rel="stylesheet" href="assets/site.css?v=4">
+<script>document.documentElement.classList.remove('no-js');try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
 </head>
 <body>
 <a href="#main" class="skip">Skip to content</a>
@@ -73,6 +73,7 @@
 <header>
   <nav class="wrap" aria-label="Main">
     <a href="#top" class="logo">Shyaka Leonce</a>
+    <button class="theme" id="theme" type="button" aria-pressed="false" aria-label="Dark mode"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
     <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
     <div class="menu" id="menu">
       <a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
@@ -82,23 +83,31 @@
 </header>
 <main id="main">
 <section class="hero" id="top" aria-labelledby="hello">
-  <div class="bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  
   <div class="wrap hero-grid">
     <div class="intro">
-      <p class="greeting">Muraho! <span class="hand" aria-hidden="true">👋</span></p>
+      <p class="greeting">Muraho!</p>
       <h1 id="hello">I'm Leonce.</h1>
-      <p class="rotator">I <span class="roll"><span class="list" aria-hidden="true"><b>protect</b><b>build</b><b>support</b><b>protect</b></span><span class="sr-only">protect, build and support</span></span> systems.</p>
+      <p class="tagline">I protect, build and support systems.</p>
       <p class="actions"><a class="btn btn-primary" href="#projects">See my work</a><a class="btn btn-ghost" href="#contact">Say hello</a></p>
     </div>
-    <div class="orbit" aria-hidden="true">
-      <div class="core">SL</div>
-      <div class="ring r1"><span class="sat"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><span class="sat s2"><svg aria-hidden="true"><use href="#i-code"/></svg></span></div>
-      <div class="ring r2"><span class="sat"><svg aria-hidden="true"><use href="#i-net"/></svg></span><span class="sat s2"><svg aria-hidden="true"><use href="#i-server"/></svg></span><span class="sat s3"><svg aria-hidden="true"><use href="#i-db"/></svg></span></div>
-    </div>
+    <svg class="art" viewBox="0 0 420 440" aria-hidden="true">
+      <defs><clipPath id="arch"><path d="M50 420V190a160 160 0 0 1 320 0v230z"/></clipPath></defs>
+      <path class="a-frame" d="M30 430V190a180 180 0 0 1 360 0v240" />
+      <g clip-path="url(#arch)">
+        <rect class="a-bg" x="0" y="0" width="420" height="440"/>
+        <circle class="a-sun" cx="210" cy="178" r="104"/>
+        <path class="a-hill" d="M0 320Q110 250 220 305T420 285V440H0z"/>
+        <rect class="a-band" x="0" y="348" width="420" height="92"/>
+        <path d="M40 382 l20 -18 l20 18 l20 -18 l20 18 l20 -18 l20 18 l20 -18 l20 18 l20 -18 l20 18 l20 -18 l20 18 l20 -18 l20 18 l20 -18 l20 18 l20 -18" fill="none" stroke="#8FD0F2" stroke-width="7"/><path d="M40 408 l20 -18 l20 18 l20 -18 l20 18 l20 -18 l20 18 l20 -18 l20 18 l20 -18 l20 18 l20 -18 l20 18 l20 -18 l20 18 l20 -18 l20 18 l20 -18" fill="none" stroke="#C9825A" stroke-width="7"/>
+      </g>
+      <path class="a-shield" d="M210 112l66 24v54c0 47-30 76-66 92-36-16-66-45-66-92v-54z"/>
+      <path class="a-tick" pathLength="1" d="M180 192l22 22 40-44"/>
+    </svg>
   </div>
-  <div class="waves" aria-hidden="true"><svg class="w1" viewBox="0 0 2880 90" preserveAspectRatio="none"><path d="M0 40 C180 80 360 0 540 40 S900 80 1080 40 S1260 0 1440 40 C1620 80 1800 0 1980 40 S2340 80 2520 40 S2700 0 2880 40 V90 H0 Z"/></svg><svg class="w2" viewBox="0 0 2880 90" preserveAspectRatio="none"><path d="M0 40 C180 80 360 0 540 40 S900 80 1080 40 S1260 0 1440 40 C1620 80 1800 0 1980 40 S2340 80 2520 40 S2700 0 2880 40 V90 H0 Z"/></svg></div>
+  
 </section>
-<div class="marquee" aria-hidden="true"><div class="track"><span>Python</span><span>React</span><span>FastAPI</span><span>PostgreSQL</span><span>Linux</span><span>Docker</span><span>Digital forensics</span><span>Log analysis</span><span>Networking</span><span>TypeScript</span><span>GitHub Actions</span><span>Cybersecurity</span><span>Python</span><span>React</span><span>FastAPI</span><span>PostgreSQL</span><span>Linux</span><span>Docker</span><span>Digital forensics</span><span>Log analysis</span><span>Networking</span><span>TypeScript</span><span>GitHub Actions</span><span>Cybersecurity</span></div></div>
+<div class="weave" aria-hidden="true"></div>
 <section class="alt" id="about" aria-labelledby="about-h">
   <div class="wrap">
     <div class="section-head reveal">
@@ -451,11 +460,11 @@
   </div>
 </section>
 </main>
-<footer><div class="wrap foot"><span>© <span id="year">2026</span> Shyaka Leonce · Nairobi, Kenya</span><button type="button" id="motion" aria-pressed="false">Pause motion</button><a href="#top">Back to top</a></div></footer>
+<footer><div class="wrap foot"><span>© <span id="year">2026</span> Shyaka Leonce · Nairobi, Kenya</span><a href="#top">Back to top</a></div></footer>
 <div class="wa-float">
   <div class="wa-menu" id="wa-menu" hidden><p>WhatsApp me on</p><div class="choices"><a href="https://wa.me/254706034900" target="_blank" rel="noopener"><strong>Kenya number</strong><span>+254 706 034 900</span></a><a href="https://wa.me/250788451132" target="_blank" rel="noopener"><strong>Rwanda number</strong><span>+250 788 451 132</span></a></div></div>
   <button type="button" id="wa-btn" aria-expanded="false" aria-controls="wa-menu"><svg aria-hidden="true"><use href="#i-chat"/></svg><span>WhatsApp</span></button>
 </div>
-<script src="assets/site.js?v=3" defer></script>
+<script src="assets/site.js?v=4" defer></script>
 </body>
 </html>
