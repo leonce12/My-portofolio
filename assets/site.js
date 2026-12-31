@@ -100,11 +100,19 @@
   document.addEventListener('click', function (e) { if (!e.target.closest('.wa-float') || e.target.closest('.wa-menu a')) setWa(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !waMenu.hidden) { setWa(false); waBtn.focus(); } });
 
-  var motion = document.getElementById('motion');
-  motion.addEventListener('click', function () {
-    var still = document.documentElement.classList.toggle('still');
-    motion.setAttribute('aria-pressed', String(still));
-    motion.textContent = still ? 'Play motion' : 'Pause motion';
+  var theme = document.getElementById('theme');
+  var root = document.documentElement;
+  var meta = document.querySelector('meta[name="theme-color"]');
+  function showTheme(dark) {
+    if (dark) root.dataset.theme = 'dark'; else delete root.dataset.theme;
+    theme.setAttribute('aria-pressed', String(dark));
+    if (meta) meta.content = dark ? '#22150E' : '#BFE6FA';
+  }
+  showTheme(root.dataset.theme === 'dark');
+  theme.addEventListener('click', function () {
+    var dark = root.dataset.theme !== 'dark';
+    showTheme(dark);
+    try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
   });
 
   document.getElementById('year').textContent = new Date().getFullYear();
